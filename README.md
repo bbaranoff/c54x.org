@@ -18,6 +18,7 @@ Pick one of the two metapackages:
 ```sh
 sudo apt install software-properties-common
 sudo add-apt-repository ppa:pl4ystore/ppa
+sudo apt update
 sudo apt install osmo-banc-repo
 sudo apt update
 ```
