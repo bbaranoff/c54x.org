@@ -6,53 +6,42 @@ PPA: <https://launchpad.net/~pl4ystore/+archive/ubuntu/ppa>
 
 ## Install
 
-Pick one of the two metapackages:
+Two ways, pick one. Both need the same repositories first and the same two downloads after.
 
-| Metapackage | What you get | What you still download |
-|---|---|---|
-| `osmo-all` | Everything, with GNU Radio, gr-gsm and five prebuilt firmware images. | The DSP ROM. |
-| `osmo-dsp` | The same without GNU Radio and without the firmware package. | The DSP ROM and the layer 1 firmware. |
+| Metapackage | What you get |
+|---|---|
+| `osmo-dsp` | The bench without GNU Radio and gr-gsm. |
+| `osmo-all` | `osmo-dsp` plus GNU Radio, gr-osmosdr, gr-gsm and `grgsm`. |
 
-### 1. Add the repositories
-
-```sh
-sudo apt install software-properties-common
-sudo add-apt-repository ppa:pl4ystore/ppa
-sudo apt update
-sudo apt install osmo-operator-full
-```
-
-`osmo-banc-repo` adds Osmocom's own package repository and its key. The `apt update` after it is required.
-
-### 2. Install the bench
+### Without gr-gsm: `osmo-dsp`
 
 ```sh
-sudo apt install osmo-all
-```
-
-or
-
-```sh
-sudo apt install osmo-dsp
-```
-
-### 3. Download the DSP ROM
-
-**The TI DSP ROM is not in any package.** You download it yourself, once:
-
-```sh
+sudo apt install -y curl software-properties-common
+sudo add-apt-repository -y ppa:pl4ystore/ppa
+sudo apt update && sudo apt install -y osmo-banc-repo
+sudo apt update && sudo apt install -y osmo-dsp
 sudo dspcon --dl-rom-web
-```
-
-It fetches the ROM, then starts the DSP. Once it is running, stop it with Ctrl-C.
-
-### 4. Download the layer 1 firmware (`osmo-dsp` only)
-
-With `osmo-all` the firmware is already there (package `osmo-norf-firmware`): skip this step.
-
-```sh
 sudo qosmocon --dl-l1-web
 ```
+
+### With gr-gsm: `osmo-all`
+
+```sh
+sudo apt install -y curl software-properties-common
+sudo add-apt-repository -y ppa:pl4ystore/ppa
+sudo apt update && sudo apt install -y osmo-banc-repo
+sudo apt update && sudo apt install -y osmo-all
+sudo dspcon --dl-rom-web
+sudo qosmocon --dl-l1-web
+```
+
+Already on `osmo-dsp`? `sudo apt install osmo-all` adds the gr-gsm side.
+
+### What the lines do
+
+- `osmo-banc-repo` adds Osmocom's own package repository and its key. Install it **before** the bench, and run the `apt update` after it: without it apt takes Ubuntu's older Osmocom packages and `interface` does not start.
+- `dspcon --dl-rom-web`: **the TI DSP ROM is not in any package.** You download it yourself, once. It fetches the ROM, then starts the DSP. Once it is running, stop it with Ctrl-C.
+- `qosmocon --dl-l1-web`: the layer 1 firmware is not in any package either. Once, from <https://github.com/bbaranoff/firmware>. Once it is running, stop it with Ctrl-C.
 
 ## Run
 
