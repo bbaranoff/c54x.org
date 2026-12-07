@@ -19,8 +19,7 @@ Pick one of the two metapackages:
 sudo apt install software-properties-common
 sudo add-apt-repository ppa:pl4ystore/ppa
 sudo apt update
-sudo apt install osmo-banc-repo
-sudo apt update
+sudo apt install osmo-operator-full
 ```
 
 `osmo-banc-repo` adds Osmocom's own package repository and its key. The `apt update` after it is required.
