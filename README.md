@@ -118,4 +118,4 @@ grgsm decode air.cfile
 | `mobile`, `ccch_scan`, ... | `osmocom-bb-host` | Layer 2/3 programs of OsmocomBB. |
 | `grgsm` | `gr-gsm` | gr-gsm on the radio of the interface, as on real air: `grgsm capture`, `grgsm decode`, `grgsm livemon`. |
 | `pbx` | `osmo-banc-pbx` | Asterisk and osmo-sip-connector configuration. |
-| `configs`, `install_configs` | `osmo-banc-configs` | The configuration files at their places. |
+| `configs`, `install_configs` | `osmo-banc-operator` | The configuration files at their places. |
